@@ -938,11 +938,9 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; font-weight: 600; 
 .detail { padding-bottom: var(--section-y); }
 .detail__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
 }
-.detail__grid--single { grid-template-columns: minmax(0, 1fr); max-width: 56rem; }
 .detail-block {
   padding: clamp(1.25rem, 2.5vw, 2rem);
   background: var(--surface);
@@ -954,11 +952,16 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; font-weight: 600; 
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1.25rem;
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-size: clamp(1.25rem, 2.4vw, 2.125rem);
   letter-spacing: -0.01em;
 }
-.detail-block p { color: var(--text-body); }
-.detail-block .video + p { margin-top: 1.25rem; }
+.detail-block p {
+  max-width: 50rem;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--text-body);
+}
+.detail-block .video + p { margin-top: clamp(1.25rem, 2vw, 2rem); }
 .video {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -968,10 +971,6 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; font-weight: 600; 
   border: 1px solid var(--divider);
 }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-@media (max-width: 1023px) {
-  .detail__grid { grid-template-columns: minmax(0, 1fr); }
-}
 
 .resume-frame {
   max-width: 56rem;
