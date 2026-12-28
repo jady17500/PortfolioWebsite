@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unreal Refactor Skill | Marco Piamonte</title>
+  <meta name="description" content="Unreal Refactor Skill: a Claude Code plugin for refactoring Unreal Engine projects, by gameplay programmer Marco Piamonte.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" href="fonts/poppins/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito/Nunito-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="res-canvas" aria-hidden="true"></canvas>
+
+  <header class="nav" data-nav>
+    <div class="container nav__bar">
+      <a class="nav__logo" href="index.html#hero">Marco Piamonte</a>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__links">
+          <li><a class="nav__link" href="index.html#hero">Home</a></li>
+          <li><a class="nav__link" href="index.html#about">About Me</a></li>
+          <li><a class="nav__link" href="index.html#projects">Projects</a></li>
+          <li><a class="nav__link" href="index.html#contact">Contact</a></li>
+          <li><a class="nav__link" href="resume.html">Resume</a></li>
+        </ul>
+        <div class="nav__social">
+          <a class="icon-btn" href="https://github.com/jady17500" target="_blank" rel="noopener" aria-label="Marco on GitHub"><img src="Media/Git.png" alt="" width="20" height="20"></a>
+            <a class="icon-btn" href="https://www.linkedin.com/in/marco-piamonte-b78502247/" target="_blank" rel="noopener" aria-label="Marco on LinkedIn"><img src="Media/Linkedin.png" alt="" width="20" height="20"></a>
+            <a class="icon-btn" href="https://jady1750.itch.io/" target="_blank" rel="noopener" aria-label="Marco on itch.io"><img src="Media/Itch.png" alt="" width="20" height="20"></a>
+        </div>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" data-bg-hero>
+      <div class="container">
+        <a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+        <h1 class="page-title">Unreal Refactor Skill</h1>
+        <p class="page-meta">Published, 15th November 2026, Tools Programmer</p>
+        <div class="page-actions">
+          <a class="btn btn--primary" href="https://github.com/jady17500/ue-refactor-skill" target="_blank" rel="noopener">View on GitHub <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <hr class="rule rule--dotted">
+      </div>
+    </section>
+
+    <section class="detail" aria-label="Project details">
+      <div class="container">
+        <div class="detail__grid">
+          <article class="detail-block" data-reveal="up">
+            <h2>How it works</h2>
+            <div class="video"><img src="Media/Projects/UERefactor.png" alt="Workflow diagram: a planner dispatches work to an auditor, a worker and a doc writer" width="1680" height="945" decoding="async"></div>
+            <p>Running /ue-refactor:setup in the root of an Unreal project scans it for version control, engine version, modules and plugins, then asks about the goal, the limits and the architecture of the refactor. Once the answers are confirmed, it installs a CLAUDE.md with the project's rules and three agents: an auditor that inspects the project without changing it, a worker that edits Blueprints in the live editor through unreal-mcp, and a doc writer that documents the result.</p>
+          </article>
+          <article class="detail-block" data-reveal="up">
+            <h2>Approach</h2>
+            <p>This is a Claude Code plugin that sets up a refactor workflow in any Unreal Engine project, whether it uses Blueprints, C++ or both. The main session only plans and dispatches, and never edits assets itself. It starts from an audit of the target, then writes a contract and a task list that the user approves before any asset is touched. Blueprint assets can't be merged like code, so only one worker runs at a time, and every finished task is verified and saved as a checkpoint that can be rolled back to. The workflow adapts to the project's version control: Git, Perforce, Plastic SCM, Subversion, Mercurial, or file backups when there is none. The plugin is only needed for the setup, so teammates can use the installed files without it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__panel">
+      <div class="footer__top">
+        <div class="footer__intro">
+          <p class="footer__name">Marco Piamonte</p>
+          <p class="footer__role">Gameplay Programmer</p>
+          <div class="footer__social">
+            <a class="icon-btn" href="https://github.com/jady17500" target="_blank" rel="noopener" aria-label="Marco on GitHub"><img src="Media/Git.png" alt="" width="20" height="20" loading="lazy"></a>
+            <a class="icon-btn" href="https://www.linkedin.com/in/marco-piamonte-b78502247/" target="_blank" rel="noopener" aria-label="Marco on LinkedIn"><img src="Media/Linkedin.png" alt="" width="20" height="20" loading="lazy"></a>
+            <a class="icon-btn" href="https://jady1750.itch.io/" target="_blank" rel="noopener" aria-label="Marco on itch.io"><img src="Media/Itch.png" alt="" width="20" height="20" loading="lazy"></a>
+          </div>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <ul>
+            <li><a href="index.html#hero">Home</a></li>
+            <li><a href="index.html#about">About Me</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="resume.html">Resume</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Marco Piamonte</p>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+  <script type="module" src="bg.js"></script>
+</body>
+</html>
